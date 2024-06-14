@@ -2,9 +2,9 @@ Comparaison n'est pas raison
 
 
 ### Is it more efficient than async/await ?
+Stackful coroutines on which NimGo is based are not more efficient than async/await. It is likely to be a bit slower and consume more memory than async/await. For most typical use cases, the performance difference will be negligible. However, for highly demanding scenarios like managing thousands of concurrent socket connections, you may notice a more significant impact.
 
-No, the NimGo library is not more efficient than async/await. It is likely to be a bit slower and consume more memory than async/await. For most typical use cases, the performance difference will be negligible. However, for highly demanding scenarios like managing thousands of concurrent socket connections, you may notice a more significant impact.
-
+Because NimGo will be transformed into a multithreaded library, it will be faster in future at the cost of more resource usage.
 
 ### Is it more efficient than Os threads ?
 
@@ -14,6 +14,7 @@ It depends on the task:
 
 Additionally, threads have a higher context switch cost compared to Coroutines, requires a more careful handling of deadlocks, of synchronization, and have constraints when moving memory around. However, threads and NimGo can be used together.
 
+Because NimGo will be transformed into a multithreaded library, it will be both fast and efficient for both CPU bound task and IO bound task in future releases.
 
 ### How does it compare with CPS ?
 
